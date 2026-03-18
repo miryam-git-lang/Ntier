@@ -15,7 +15,7 @@ namespace NtierApp.Core.Models.Common
     public class AuditableEntity : BaseEntity
     {
         public DateTime CreatedDate { get; set; }
-        public DateTime ModifiedDate { get; set; }
+        public DateTime? ModifiedDate { get; set; }
     }
 
 
