@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using NtierApp.Core.Models;
+using NtierApp.Core.Models.Common;
 using NtierApp.DAL.Configurations;
 
 namespace NtierApp.DAL.Context
@@ -23,6 +24,32 @@ namespace NtierApp.DAL.Context
 		{
 			modelBuilder.ApplyConfigurationsFromAssembly(typeof(NtierDbContext).Assembly);
 			base.OnModelCreating(modelBuilder);
+		}
+
+		public override int SaveChanges()
+		{
+			var entries = ChangeTracker.Entries<AuditableEntity>().ToList();
+
+			foreach (var entry in entries)
+			{
+				switch (entry.State)
+				{
+					case EntityState.Deleted:
+						break;
+					case EntityState.Added:
+						entry.Entity.CreatedAt = DateTime.Now;
+						break;
+					case EntityState.Modified:
+						entry.Entity.UpdatedAt = DateTime.Now;
+					break;
+					default;
+						break;
+
+
+				}
+			}
+			return base.SaveChanges();
+
 		}
 	}
 }
