@@ -7,13 +7,11 @@ using System.Threading.Tasks;
 
 namespace NtierApp.Core.Models
 {
-    public class User : AuditableEntity
+    public class Author : AuditableEntity
     {
         public string Name { get; set; } = null!;
         public string Email { get; set; } = null!;
-        public string Password { get; set; } = null!;
+        public List<Books> Books { get; set; } = new List<Books>();
 
     }
 }
-
-

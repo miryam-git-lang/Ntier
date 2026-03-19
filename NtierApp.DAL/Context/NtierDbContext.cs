@@ -12,12 +12,13 @@ namespace NtierApp.DAL.Context
 {
     public class NtierDbContext : DbContext
     {
-        public DbSet<User> Users { get; set; }
+        public DbSet<Author> Authors { get; set; }
+		public DbSet<Books>Book { get; set; }
 
 		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 		{
 			if (!optionsBuilder.IsConfigured)
-				optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=UsersDb;Trusted_Connection=True; TrustServerCertificate=True;");
+				optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=LibraryDb;Trusted_Connection=True; TrustServerCertificate=True;");
 		}
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -37,19 +38,16 @@ namespace NtierApp.DAL.Context
 					case EntityState.Deleted:
 						break;
 					case EntityState.Added:
-						entry.Entity.CreatedAt = DateTime.Now;
+						entry.Entity.CreatedDate = DateTime.Now;
 						break;
 					case EntityState.Modified:
-						entry.Entity.UpdatedAt = DateTime.Now;
-					break;
-					default;
+						entry.Entity.ModifiedDate = DateTime.Now;
 						break;
-
-
+					default:
+						break;
 				}
 			}
 			return base.SaveChanges();
-
 		}
 	}
 }
